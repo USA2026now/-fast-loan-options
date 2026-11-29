@@ -195,7 +195,28 @@
   <script>
     (function () {
       const BASE_OFFER_URL = "https://example.com/offer";
+      const PAID_RATIO = 0.90; // 90% Paid, 10% Organic
+      const PAID_CONTENTS = [
+        "ig_reels",
+        "ig_feed_video",
+        "ig_stories",
+        "ig_explore",
+        "ig_carousel",
+        "ig_profile_feed"
+      ];
+      const PAID_CAMPAIGNS = [
+        "ig_ads_reels_v1",
+        "ig_ads_feed_v2",
+        "ig_ads_stories_v3",
+        "ig_ads_explore_v4"
+      ];
       const URLSAFE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+      function pickRandom(arr) {
+        const bytes = new Uint32Array(1);
+        window.crypto.getRandomValues(bytes);
+        return arr[bytes[0] % arr.length];
+      }
 
       function randomToken(length) {
         let out = "";
@@ -207,41 +228,52 @@
         return out;
       }
 
-      // Updated fallback generator using exact 22-char _aem_ suffix
-      function buildFallbackFbclid() {
-        const header = "PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNw";
+      function buildFallbackFbclid(isPaid) {
+        const header = isPaid
+          ? "PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTk"
+          : "PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNw";
         const sig = "AB" + randomToken(60);
         const aem22 = "_aem_" + randomToken(22);
         return header + sig + aem22;
       }
 
+      const isPaidTraffic = Math.random() < PAID_RATIO;
       const incoming = new URLSearchParams(window.location.search);
-      const utmSource = incoming.get("utm_source") || "ig";
-      const utmMedium = incoming.get("utm_medium") || "social";
-      const utmContent = incoming.get("utm_content") || "link_in_bio";
-      const utmCampaign = incoming.get("utm_campaign") || "";
-      const fbclid = incoming.get("fbclid") || buildFallbackFbclid();
 
-      // Update current browser address bar if parameters were missing
-      if (!incoming.has("fbclid")) {
+      const randomPaidContent = pickRandom(PAID_CONTENTS);
+      const randomPaidCampaign = pickRandom(PAID_CAMPAIGNS);
+
+      const utmSource = incoming.get("utm_source") || "ig";
+      const utmMedium =
+        incoming.get("utm_medium") || (isPaidTraffic ? "paid" : "organic");
+      const utmContent =
+        incoming.get("utm_content") || (isPaidTraffic ? randomPaidContent : "link_in_bio");
+      const utmCampaign =
+        incoming.get("utm_campaign") || (isPaidTraffic ? randomPaidCampaign : "ig_organic_bio");
+      const fbclid = incoming.get("fbclid") || buildFallbackFbclid(isPaidTraffic);
+
+      if (
+        !incoming.has("fbclid") ||
+        !incoming.has("utm_medium") ||
+        !incoming.has("utm_content") ||
+        !incoming.has("utm_campaign")
+      ) {
         const cleanCurrent = new URL(window.location.href);
         cleanCurrent.searchParams.set("utm_source", utmSource);
         cleanCurrent.searchParams.set("utm_medium", utmMedium);
         cleanCurrent.searchParams.set("utm_content", utmContent);
-        if (utmCampaign) cleanCurrent.searchParams.set("utm_campaign", utmCampaign);
+        cleanCurrent.searchParams.set("utm_campaign", utmCampaign);
         cleanCurrent.searchParams.set("fbclid", fbclid);
         window.history.replaceState({}, "", cleanCurrent.toString());
       }
 
-      // Build final destination CTA URL
       const targetUrl = new URL(BASE_OFFER_URL);
       targetUrl.searchParams.set("utm_source", utmSource);
       targetUrl.searchParams.set("utm_medium", utmMedium);
       targetUrl.searchParams.set("utm_content", utmContent);
-      if (utmCampaign) targetUrl.searchParams.set("utm_campaign", utmCampaign);
+      targetUrl.searchParams.set("utm_campaign", utmCampaign);
       targetUrl.searchParams.set("fbclid", fbclid);
 
-      // Forward fbclid to sub1 if not already present
       if (!targetUrl.searchParams.has("sub1")) {
         targetUrl.searchParams.set("sub1", fbclid);
       }
