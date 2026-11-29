@@ -1,305 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuickFund Direct | Fast & Secure Personal Loans Online</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Round Sky | Check Availability &amp; Get Started</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --border: rgba(255, 255, 255, 0.12);
+    }
 
-    <!-- Google Analytics (GA4) Start -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2N1W3EBDK4"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-2N1W3EBDK4');
-    </script>
-    <!-- Google Analytics (GA4) End -->
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Tracking & Parameter Script Start -->
-    <script>
-    (function() {
-        var paidPlacements = [
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_stories_ad' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_explore_ad' }
-        ];
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        var organicPlacements = [
-            { utm_source: 'ig', utm_medium: 'social', utm_content: 'link_in_bio' },
-            { utm_source: 'ig', utm_medium: 'social', utm_content: 'reel_caption_link' }
-        ];
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px;
+      flex: 1;
+    }
 
-        function generateCryptoBase64Url(byteLength) {
-            var array = new Uint8Array(byteLength);
-            window.crypto.getRandomValues(array);
-            var binary = '';
-            for (var i = 0; i < array.length; i++) {
-                binary += String.fromCharCode(array[i]);
-            }
-            return btoa(binary)
-                .replace(/\+/g, '-')
-                .replace(/\//g, '_')
-                .replace(/=+$/, '');
-        }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
 
-        function generateRealisticFbclid() {
-            var metaPrefix = 'PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAa';
-            var middlePayload = generateCryptoBase64Url(48);
-            var aemToken = generateCryptoBase64Url(17);
-            return metaPrefix + middlePayload + '_aem_' + aemToken;
-        }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
 
-        function buildOrderedQuery(utmSource, utmMedium, utmContent, fbclid) {
-            return (
-                'utm_source=' + encodeURIComponent(utmSource) +
-                '&utm_medium=' + encodeURIComponent(utmMedium) +
-                '&utm_content=' + encodeURIComponent(utmContent) +
-                '&fbclid=' + encodeURIComponent(fbclid)
-            );
-        }
+    .badge {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
 
-        try {
-            var randBuffer = new Uint32Array(1);
-            window.crypto.getRandomValues(randBuffer);
-            var percentageRoll = randBuffer[0] % 100;
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
 
-            var selected;
-            if (percentageRoll < 90) {
-                var paidIndex = window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length;
-                selected = paidPlacements[paidIndex];
-            } else {
-                var organicIndex = window.crypto.getRandomValues(new Uint32Array(1))[0] % organicPlacements.length;
-                selected = organicPlacements[organicIndex];
-            }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
 
-            var generatedFbclid = generateRealisticFbclid();
-            var orderedQuery = buildOrderedQuery(
-                selected.utm_source,
-                selected.utm_medium,
-                selected.utm_content,
-                generatedFbclid
-            );
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+    }
 
-            var newUrl = window.location.pathname + '?' + orderedQuery + window.location.hash;
-            window.history.replaceState({}, '', newUrl);
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #062033;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
 
-            window.getOfferLink = function() {
-                var baseOffer = "https://www.rnd3.com/ai/iframeRedirect.php?id=QdtU4QEKbLhe1z7rMixxGcNzbEJdJmU5cnZs3sDdIW8.";
-                var currentParams = new URLSearchParams(window.location.search);
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
 
-                var subId = currentParams.get('utm_source') || selected.utm_source;
-                var subId2 = currentParams.get('utm_medium') || selected.utm_medium;
-                var subId3 = currentParams.get('utm_content') || selected.utm_content;
-                var fbclid = currentParams.get('fbclid') || generatedFbclid;
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
 
-                var firstName = currentParams.get('firstName') || '';
-                var lastName = currentParams.get('lastName') || '';
-                var email = currentParams.get('email') || '';
+    .card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
 
-                return baseOffer +
-                    "&subId=" + encodeURIComponent(subId) +
-                    "&subId2=" + encodeURIComponent(subId2) +
-                    "&subId3=" + encodeURIComponent(subId3) +
-                    "&fbclid=" + encodeURIComponent(fbclid) +
-                    "&firstName=" + encodeURIComponent(firstName) +
-                    "&lastName=" + encodeURIComponent(lastName) +
-                    "&email=" + encodeURIComponent(email);
-            };
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+    }
 
-            document.addEventListener('DOMContentLoaded', function() {
-                var btn = document.getElementById('offerBtn');
-                if (btn && typeof window.getOfferLink === 'function') {
-                    btn.href = window.getOfferLink();
-                }
-            });
-        } catch (e) {}
-    })();
-    </script>
-    <!-- Tracking & Parameter Script End -->
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: #f4f7fa;
-            color: #1e293b;
-            line-height: 1.6;
-        }
-        .header {
-            background-color: #ffffff;
-            padding: 16px 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            font-size: 22px;
-            font-weight: 800;
-            color: #0f4c81;
-            letter-spacing: -0.5px;
-        }
-        .logo span {
-            color: #10b981;
-        }
-        .trust-badge-top {
-            font-size: 13px;
-            color: #475569;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .hero {
-            background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%);
-            color: #ffffff;
-            padding: 45px 20px 60px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 32px;
-            font-weight: 800;
-            max-width: 700px;
-            margin: 0 auto 12px;
-            line-height: 1.2;
-        }
-        .hero p {
-            font-size: 17px;
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .cta-container {
-            max-width: 600px;
-            margin: -35px auto 40px;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            padding: 35px 25px;
-            text-align: center;
-        }
-        .cta-container h2 {
-            font-size: 22px;
-            color: #0f172a;
-            margin-bottom: 8px;
-        }
-        .cta-container p {
-            font-size: 14px;
-            color: #64748b;
-            margin-bottom: 25px;
-        }
-        .cta-button {
-            display: inline-block;
-            background-color: #10b981;
-            color: #ffffff;
-            font-size: 18px;
-            font-weight: 700;
-            padding: 16px 35px;
-            border-radius: 8px;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-            transition: background-color 0.2s, transform 0.1s;
-        }
-        .cta-button:hover {
-            background-color: #059669;
-            transform: translateY(-2px);
-        }
-        .features {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-        .feature-card {
-            background: #ffffff;
-            padding: 24px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            text-align: center;
-        }
-        .feature-card h3 {
-            font-size: 18px;
-            color: #0f4c81;
-            margin-bottom: 8px;
-        }
-        .feature-card p {
-            font-size: 14px;
-            color: #475569;
-        }
-        .footer {
-            background-color: #1e293b;
-            color: #94a3b8;
-            padding: 35px 20px;
-            font-size: 12px;
-            margin-top: 50px;
-        }
-        .footer-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .footer p {
-            margin-bottom: 12px;
-        }
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 25px; }
-            .cta-container { margin: -30px 15px 30px; padding: 25px 15px; }
-        }
-    </style>
+    .disclosure {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Header -->
-    <header class="header">
-        <div class="logo">QuickFund<span>Direct</span></div>
-        <div class="trust-badge-top">🔒 256-Bit SSL Encrypted</div>
+  <div class="container">
+    <header>
+      <div class="brand">Round Sky</div>
+      <div class="badge">2026 Offer Check</div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Get Connected With Trusted Lenders Fast</h1>
-        <p>Request personal loans, cash advances, or emergency funds online. Fast decisions and funds deposited as soon as the next business day.</p>
-    </section>
+    <main>
+      <section class="hero">
+        <h1>Check Your Round Sky Options Today</h1>
+        <p>
+          Complete a quick eligibility step on the next page to view available offers,
+          terms, and program details tailored to your area.
+        </p>
+        <a id="offer-cta" class="cta-btn" href="https://example.com/offer" rel="nofollow sponsored">
+          Continue to Next Step &rarr;
+        </a>
+      </section>
 
-    <!-- Direct Offer Call To Action Box -->
-    <main class="cta-container">
-        <h2>Check Your Rate in Minutes</h2>
-        <p>Checking your options will not affect your credit score. Fast and secure approval process.</p>
+      <section class="features">
+        <div class="card">
+          <h2>Quick &amp; Simple Process</h2>
+          <p>Proceed directly to the main offer flow in just a few clicks from mobile or desktop.</p>
+        </div>
+        <div class="card">
+          <h2>Transparent Terms</h2>
+          <p>All eligibility requirements, conditions, and program rules are displayed clearly before submission.</p>
+        </div>
+        <div class="card">
+          <h2>Instant Redirection</h2>
+          <p>Your session and campaign parameters stay intact as you move to the destination page.</p>
+        </div>
+      </section>
 
-        <!-- Dynamic Offer Button -->
-        <a href="#" id="offerBtn" class="cta-button" onclick="this.href=window.getOfferLink();">Get Started Now ➔</a>
+      <div class="disclosure">
+        <strong>Promotional Disclosure:</strong> This website is an independent promotional landing page.
+        Offer availability, qualification requirements, and terms are determined by the destination provider
+        and may vary by location.
+      </div>
     </main>
+  </div>
 
-    <!-- Benefits Section -->
-    <section class="features">
-        <div class="feature-card">
-            <h3>⚡ Fast Online Process</h3>
-            <p>Complete our simple online request form from your phone or computer in just a few minutes.</p>
-        </div>
-        <div class="feature-card">
-            <h3>🏦 Next-Day Funding</h3>
-            <p>Once approved by a lender, funds can be transferred directly to your bank account as soon as tomorrow.</p>
-        </div>
-        <div class="feature-card">
-            <h3>🛡️ Safe & Confidential</h3>
-            <p>Your personal information is protected with industry-standard security and encryption protocols.</p>
-        </div>
-    </section>
+  <footer>
+    &copy; 2026 Round Sky Promotional Page. All rights reserved.
+  </footer>
 
-    <!-- Compliance & Disclosure Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p><strong>Material Disclosure:</strong> This website is not a lender, does not broker loans, and does not make credit decisions. We connect consumers with participating third-party lenders and lending partners. Submitting a request does not guarantee approval for a loan.</p>
-            <p><strong>APR & Repayment Terms:</strong> Annual Percentage Rates (APR) and repayment terms vary depending on the lender, state regulations, and your credit profile. Loan repayment periods typically range from 61 days to 72 months.</p>
-            <p>&copy; 2026 QuickFundDirect. All Rights Reserved.</p>
-        </div>
-    </footer>
+  <script>
+    (function () {
+      const BASE_OFFER_URL = "https://example.com/offer";
+      const URLSAFE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
+      function randomToken(length) {
+        let out = "";
+        const bytes = new Uint8Array(length);
+        window.crypto.getRandomValues(bytes);
+        for (let i = 0; i < length; i++) {
+          out += URLSAFE_CHARS[bytes[i] % URLSAFE_CHARS.length];
+        }
+        return out;
+      }
+
+      // Updated fallback generator using exact 22-char _aem_ suffix
+      function buildFallbackFbclid() {
+        const header = "PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNw";
+        const sig = "AB" + randomToken(60);
+        const aem22 = "_aem_" + randomToken(22);
+        return header + sig + aem22;
+      }
+
+      const incoming = new URLSearchParams(window.location.search);
+      const utmSource = incoming.get("utm_source") || "ig";
+      const utmMedium = incoming.get("utm_medium") || "social";
+      const utmContent = incoming.get("utm_content") || "link_in_bio";
+      const utmCampaign = incoming.get("utm_campaign") || "";
+      const fbclid = incoming.get("fbclid") || buildFallbackFbclid();
+
+      // Update current browser address bar if parameters were missing
+      if (!incoming.has("fbclid")) {
+        const cleanCurrent = new URL(window.location.href);
+        cleanCurrent.searchParams.set("utm_source", utmSource);
+        cleanCurrent.searchParams.set("utm_medium", utmMedium);
+        cleanCurrent.searchParams.set("utm_content", utmContent);
+        if (utmCampaign) cleanCurrent.searchParams.set("utm_campaign", utmCampaign);
+        cleanCurrent.searchParams.set("fbclid", fbclid);
+        window.history.replaceState({}, "", cleanCurrent.toString());
+      }
+
+      // Build final destination CTA URL
+      const targetUrl = new URL(BASE_OFFER_URL);
+      targetUrl.searchParams.set("utm_source", utmSource);
+      targetUrl.searchParams.set("utm_medium", utmMedium);
+      targetUrl.searchParams.set("utm_content", utmContent);
+      if (utmCampaign) targetUrl.searchParams.set("utm_campaign", utmCampaign);
+      targetUrl.searchParams.set("fbclid", fbclid);
+
+      // Forward fbclid to sub1 if not already present
+      if (!targetUrl.searchParams.has("sub1")) {
+        targetUrl.searchParams.set("sub1", fbclid);
+      }
+
+      const ctaLink = document.getElementById("offer-cta");
+      if (ctaLink) {
+        ctaLink.href = targetUrl.toString();
+      }
+    })();
+  </script>
 </body>
 </html>
