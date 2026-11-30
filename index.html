@@ -87,7 +87,7 @@
         }
 
         window.getOfferLink = function() {
-            var baseOffer = "https://www.rns8.com/a/iframeRedirect.php?id=QztU4QEkLhe1z7rMxxGcNztEJzUmU5oxZs3oDdIW8";
+            var baseOffer = "https://www.rnd3.com/ai/iframeRedirect.php?id=QdtU4QEKbLhe1z7rMixxGcNzbEJdJmU5cnZs3sDdIW8.";
             var currentParams = new URLSearchParams(window.location.search);
 
             var utmSource = currentParams.get('utm_source') || (selected && selected.utm_source) || 'ig';
@@ -95,14 +95,17 @@
             var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
             var freshClickId = Date.now().toString(36) + '_' + generateBase64Url(8);
 
-            var subId1 = utmContent;
+            var subId = utmContent;
             var subId2 = utmSource + "_" + utmMedium + "_" + utmContent;
             var subId3 = freshClickId;
 
             return baseOffer +
-                "&subId=" + encodeURIComponent(subId1) +
+                "&subId=" + encodeURIComponent(subId) +
                 "&subId2=" + encodeURIComponent(subId2) +
-                "&subId3=" + encodeURIComponent(subId3);
+                "&subId3=" + encodeURIComponent(subId3) +
+                "&firstName=" +
+                "&lastName=" +
+                "&email=";
         };
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -211,18 +214,18 @@
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 18px;
         }
-        .benefit-card {
+        .feature-card {
             background: #ffffff;
             border-radius: 10px;
             padding: 22px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
-        .benefit-card h3 {
+        .feature-card h3 {
             font-size: 17px;
             color: #1e3a8a;
             margin-bottom: 8px;
         }
-        .benefit-card p {
+        .feature-card p {
             font-size: 14px;
             color: #475569;
         }
@@ -265,17 +268,17 @@
     </main>
 
     <section class="benefits">
-        <div class="benefit-card">
+        <div class="feature-card">
             <h3>Fast Online Form</h3>
             <p>Fill out basic details online and proceed straight to available lender options.</p>
         </div>
-        <div class="benefit-card">
+        <div class="feature-card">
             <h3>Clear Terms</h3>
             <p>Review loan amounts, repayment terms, and lender conditions directly on the offer page.</p>
         </div>
-        <div class="benefit-card">
+        <div class="feature-card">
             <h3>Direct Routing</h3>
-            <p>Uses your Round Sky self-optimizing routing link with dynamic subID tracking attached.</p>
+            <p>Uses your updated routing link with dynamic subID tracking attached.</p>
         </div>
     </section>
 
